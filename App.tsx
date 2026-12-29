@@ -33,7 +33,11 @@ const HomeTabs = () => (
       component={ProductsScreen}
       options={{
         tabBarIcon: ({ color, size, focused }) => (
-          <Ionicons name={focused ? 'grid' : 'grid-outline'} color={color} size={size} />
+          <Ionicons
+            name={focused ? 'grid' : 'grid-outline'}
+            color={color}
+            size={size}
+          />
         ),
       }}
     />
@@ -42,7 +46,11 @@ const HomeTabs = () => (
       component={FavoritesScreen}
       options={{
         tabBarIcon: ({ color, size, focused }) => (
-          <Ionicons name={focused ? 'heart' : 'heart-outline'} color={color} size={size} />
+          <Ionicons
+            name={focused ? 'heart' : 'heart-outline'}
+            color={color}
+            size={size}
+          />
         ),
       }}
     />
@@ -54,8 +62,16 @@ const App = () => (
     <PaperProvider theme={theme}>
       <NavigationContainer>
         <Stack.Navigator>
-          <Stack.Screen name="Home" component={HomeTabs} options={{ headerShown: false }} />
-          <Stack.Screen name="ProductDetail" component={ProductDetailScreen} options={{ title: 'Product Detail' }} />
+          <Stack.Screen
+            name="Home"
+            component={HomeTabs}
+            options={{ headerShown: false }}
+          />
+          <Stack.Screen
+            name="ProductDetail"
+            component={ProductDetailScreen}
+            options={{ title: 'Product Detail' }}
+          />
         </Stack.Navigator>
       </NavigationContainer>
     </PaperProvider>
@@ -65,5 +81,10 @@ const App = () => (
 export default App;
 
 const styles = StyleSheet.create({
-  container: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.colors.background },
-});
+  container: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: theme.colors.background,
+  },
+  });
