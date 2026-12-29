@@ -4,6 +4,8 @@ import { ActivityIndicator, Button, Text, useTheme } from 'react-native-paper';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParams } from '../../App';
+import { FavoriteButton } from '../components/FavoriteButton';
+import { useFavoriteStore } from '../state/favoriteStore';
 import { useProductStore } from '../state/productStore';
 
 type Props = NativeStackScreenProps<RootStackParams, 'ProductDetail'>;
@@ -11,9 +13,13 @@ type Props = NativeStackScreenProps<RootStackParams, 'ProductDetail'>;
 const ProductDetailScreen = ({ route }: Props) => {
   const theme = useTheme();
   const { productId } = route.params;
-  const product = useProductStore(s =>
+  const serverProduct = useProductStore(s =>
     s.products.find(p => p.id === productId),
   );
+  const savedProduct = useFavoriteStore(s =>
+    s.favorites.find(p => p.id === productId),
+  );
+  const product = serverProduct ?? savedProduct;
   const loading = useProductStore(s => s.loading);
   const error = useProductStore(s => s.error);
   const fetchProducts = useProductStore(s => s.fetchProducts);
@@ -21,11 +27,11 @@ const ProductDetailScreen = ({ route }: Props) => {
   const [failedImage, setFailedImage] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!useProductStore.getState().products.some(p => p.id === productId)) {
+    if (!product && requestedId !== productId) {
       setRequestedId(productId);
       void fetchProducts();
     }
-  }, [productId, fetchProducts]);
+  }, [productId, product, requestedId, fetchProducts]);
 
   if (!product) {
     return (
@@ -80,6 +86,7 @@ const ProductDetailScreen = ({ route }: Props) => {
       <Text variant="headlineSmall" style={{ color: theme.colors.primary }}>
         ${product.price.toFixed(2)}
       </Text>
+      <FavoriteButton product={product} />
       <Text variant="titleMedium">Description</Text>
       <Text
         variant="bodyLarge"

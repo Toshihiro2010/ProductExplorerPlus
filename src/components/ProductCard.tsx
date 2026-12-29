@@ -2,6 +2,7 @@ import React, { memo, useState } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 import { Card, Text, useTheme } from 'react-native-paper';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { FavoriteButton } from './FavoriteButton';
 import type { Product } from '../types/product';
 
 type Props = {
@@ -39,6 +40,9 @@ export const ProductCard = memo(({ product, onPress }: Props) => {
           </View>
         )}
       </View>
+      <View style={styles.favorite}>
+        <FavoriteButton product={product} />
+      </View>
       <View style={styles.body}>
         <Text variant="titleSmall" numberOfLines={2} style={styles.title}>
           {product.title}
@@ -52,6 +56,7 @@ export const ProductCard = memo(({ product, onPress }: Props) => {
 });
 
 const styles = StyleSheet.create({
+  favorite: { position: 'absolute', top: 0, right: 0 },
   card: { width: '48%', borderRadius: 18, overflow: 'hidden' },
   imageBox: {
     height: 150,

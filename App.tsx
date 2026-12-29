@@ -4,11 +4,12 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { PaperProvider, Text } from 'react-native-paper';
-import { StyleSheet, View } from 'react-native';
+import { PaperProvider } from 'react-native-paper';
 import { theme } from './src/theme/theme';
 import ProductsScreen from './src/screens/ProductsScreen';
 import ProductDetailScreen from './src/screens/ProductDetailScreen';
+import FavoritesScreen from './src/screens/FavoritesScreen';
+import { FavoriteSync } from './src/components/FavoriteSync';
 
 export type RootStackParams = {
   Home: undefined;
@@ -17,14 +18,6 @@ export type RootStackParams = {
 
 const Stack = createNativeStackNavigator<RootStackParams>();
 const Tabs = createBottomTabNavigator();
-
-const Placeholder = ({ title }: { title: string }) => (
-  <View style={styles.container}>
-    <Text variant="headlineMedium">{title}</Text>
-  </View>
-);
-
-const FavoritesScreen = () => <Placeholder title="Favorites" />;
 
 const HomeTabs = () => (
   <Tabs.Navigator screenOptions={{ headerShown: false }}>
@@ -73,18 +66,10 @@ const App = () => (
             options={{ title: 'Product Detail' }}
           />
         </Stack.Navigator>
+        <FavoriteSync />
       </NavigationContainer>
     </PaperProvider>
   </SafeAreaProvider>
 );
 
 export default App;
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: theme.colors.background,
-  },
-});
