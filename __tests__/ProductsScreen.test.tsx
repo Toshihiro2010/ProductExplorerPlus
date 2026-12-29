@@ -1,5 +1,5 @@
 import React from 'react';
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { PaperProvider } from 'react-native-paper';
 import ProductsScreen from '../src/screens/ProductsScreen';
 import { getProducts } from '../src/services/products';
@@ -55,4 +55,38 @@ test('retries a failed request', async () => {
   );
   fireEvent.press(await screen.findByText('Retry'));
   expect(await screen.findByText('Backpack')).toBeTruthy();
+});
+
+test('shows an empty state and refreshes it', async () => {
+  jest
+    .mocked(getProducts)
+    .mockResolvedValueOnce([])
+    .mockResolvedValueOnce([product]);
+  render(
+    <PaperProvider settings={{ icon: () => null }}>
+      <ProductsScreen />
+    </PaperProvider>,
+  );
+  fireEvent.press(await screen.findByText('Refresh'));
+  expect(await screen.findByText('Backpack')).toBeTruthy();
+});
+
+test('keeps existing products when a refresh fails', async () => {
+  jest
+    .mocked(getProducts)
+    .mockResolvedValueOnce([product])
+    .mockRejectedValueOnce(new Error('Offline'));
+  render(
+    <PaperProvider settings={{ icon: () => null }}>
+      <ProductsScreen />
+    </PaperProvider>,
+  );
+  expect(await screen.findByText('Backpack')).toBeTruthy();
+  await act(async () => {
+    await useProductStore.getState().fetchProducts();
+  });
+  expect(
+    screen.getByText('Couldn’t refresh. Showing previous results.'),
+  ).toBeTruthy();
+  expect(screen.getByText('Backpack')).toBeTruthy();
 });

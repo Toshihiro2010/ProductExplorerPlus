@@ -41,3 +41,22 @@ test('reports write failures and retries the latest favorites', async () => {
   expect(useFavoriteStore.getState().storageError).toBeNull();
   expect(JSON.parse((await AsyncStorage.getItem(key))!)).toEqual([product]);
 });
+
+test('queues rapid toggles and ignores errors from older writes', async () => {
+  useFavoriteStore.setState({ favorites: [] });
+  let rejectFirst!: (reason: Error) => void;
+  const firstWrite = new Promise<void>((_, reject) => {
+    rejectFirst = reject;
+  });
+  jest.mocked(AsyncStorage.setItem).mockReturnValueOnce(firstWrite);
+  const toggle = useFavoriteStore.getState().toggleFavorite;
+  toggle(product);
+  await Promise.resolve();
+  toggle(product);
+  toggle(product);
+  rejectFirst(new Error('Old write failed'));
+  await flushWrites();
+  expect(useFavoriteStore.getState().favorites).toEqual([product]);
+  expect(useFavoriteStore.getState().storageError).toBeNull();
+  expect(JSON.parse((await AsyncStorage.getItem(key))!)).toEqual([product]);
+});

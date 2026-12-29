@@ -21,7 +21,6 @@ export const useProductStore = create<ProductState>(set => ({
       return pending;
     }
     const current = ++requestId;
-    set({ loading: true, error: null });
     const request = Promise.resolve()
       .then(getProducts)
       .then(products => {
@@ -43,6 +42,7 @@ export const useProductStore = create<ProductState>(set => ({
         }
       });
     pending = request;
+    set({ loading: true, error: null });
     return request;
   },
 }));

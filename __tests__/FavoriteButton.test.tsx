@@ -20,12 +20,8 @@ test('favorite buttons share the same state', () => {
       <FavoriteButton product={product} />
     </PaperProvider>,
   );
-  fireEvent.press(screen.getAllByLabelText('Save Bag to favorites')[0], {
-    stopPropagation: jest.fn(),
-  });
+  fireEvent.press(screen.getAllByLabelText('Save Bag to favorites')[0]);
   expect(screen.getAllByLabelText('Remove Bag from favorites')).toHaveLength(2);
-  fireEvent.press(screen.getAllByLabelText('Remove Bag from favorites')[1], {
-    stopPropagation: jest.fn(),
-  });
+  fireEvent.press(screen.getAllByLabelText('Remove Bag from favorites')[1]);
   expect(screen.getAllByLabelText('Save Bag to favorites')).toHaveLength(2);
 });

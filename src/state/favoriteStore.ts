@@ -86,7 +86,6 @@ export const useFavoriteStore = create<FavoriteState>((set, get) => {
       return hydration;
     },
     toggleFavorite: product => {
-      console.log('get().hydrated => ', get().hydrated);
       if (!get().hydrated) {
         return;
       }
@@ -103,9 +102,7 @@ export const useFavoriteStore = create<FavoriteState>((set, get) => {
         return;
       }
       const latest = new Map(products.map(product => [product.id, product]));
-      console.log('latest => ', latest);
       const favorites = get().favorites;
-      console.log('favorites => ', favorites);
 
       const updated = favorites.map(
         product => latest.get(product.id) ?? product,
