@@ -8,6 +8,7 @@ import { PaperProvider, Text } from 'react-native-paper';
 import { StyleSheet, View } from 'react-native';
 import { theme } from './src/theme/theme';
 import ProductsScreen from './src/screens/ProductsScreen';
+import ProductDetailScreen from './src/screens/ProductDetailScreen';
 
 export type RootStackParams = {
   Home: undefined;
@@ -24,7 +25,6 @@ const Placeholder = ({ title }: { title: string }) => (
 );
 
 const FavoritesScreen = () => <Placeholder title="Favorites" />;
-const ProductDetailScreen = () => <Placeholder title="Product Detail" />;
 
 const HomeTabs = () => (
   <Tabs.Navigator screenOptions={{ headerShown: false }}>

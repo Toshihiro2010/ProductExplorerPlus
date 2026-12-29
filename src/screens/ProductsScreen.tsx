@@ -1,17 +1,15 @@
 import React, { useCallback, useEffect } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
-import { ActivityIndicator, Button, Text, useTheme } from 'react-native-paper';
+import { ActivityIndicator, Button, Text } from 'react-native-paper';
 import { useNavigation } from '@react-navigation/native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RootStackParams } from '../../App';
 import { ProductCard } from '../components/ProductCard';
 import { useProductStore } from '../state/productStore';
 import type { Product } from '../types/product';
+import { ScreenWrapper } from '../components/ScreenWrapper';
 
 const ProductsScreen = () => {
-  const theme = useTheme();
-  const insets = useSafeAreaInsets();
   const navigation =
     useNavigation<NativeStackNavigationProp<RootStackParams>>();
   const products = useProductStore(s => s.products);
@@ -38,17 +36,7 @@ const ProductsScreen = () => {
   );
 
   return (
-    <View
-      style={[
-        styles.screen,
-        {
-          backgroundColor: theme.colors.background,
-          paddingTop: insets.top,
-          paddingLeft: insets.left,
-          paddingRight: insets.right,
-        },
-      ]}
-    >
+    <ScreenWrapper>
       <View style={styles.header}>
         <Text variant="headlineLarge">Products</Text>
         {!loading && !error && (
@@ -93,14 +81,13 @@ const ProductsScreen = () => {
           }
         />
       )}
-    </View>
+    </ScreenWrapper>
   );
 };
 
 export default ProductsScreen;
 
 const styles = StyleSheet.create({
-  screen: { flex: 1 },
   header: { paddingHorizontal: 16, paddingTop: 20, paddingBottom: 12, gap: 2 },
   row: { justifyContent: 'space-between', marginBottom: 12 },
   content: { paddingHorizontal: 16, paddingBottom: 16, flexGrow: 1 },
