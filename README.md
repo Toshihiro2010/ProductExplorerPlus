@@ -1,51 +1,65 @@
-# React Native Product Explorer Starter
+# Product Explorer Plus
 
-A reusable TypeScript + Expo starter for building a product explorer app with React Navigation.
+A React Native app for browsing Fake Store API products, viewing details, and saving favorites on the device.
 
-## Use this template
+## Prerequisites
 
-1. Click **Use this template** on GitHub.
-2. Create a new repository from the `main` branch.
-3. Clone the generated repository.
-4. Update the app name, Expo slug, and Android package in `app.json`.
-5. Follow the setup steps below.
+- Node.js 22 LTS or a compatible newer LTS version and npm
+- An Android emulator or iOS Simulator with the Expo tooling required by the installed SDK
+- Internet access for product data and images
 
-## Included
+## Setup and run
 
-- Expo SDK 57, React Native 0.86.3, and React 19.2.3
-- Stack and bottom-tab navigation with placeholder screens
-- A `Product` TypeScript type
-- Jest + jest-expo configuration and a starter smoke test
-- AsyncStorage dependency
-- A committed npm lockfile for reproducible installs
-
-**Not included:** API fetching, product UI, favorites logic, persistence logic, error handling, or assignment-specific tests.
-
-## Setup
-
-Use a compatible Node.js LTS version and npm, plus a supported emulator or device.
+From this directory:
 
 ```bash
 npm ci
-npx expo install --check
-npm run typecheck
-npm test
 npm start
 ```
 
-If `expo install --check` reports version mismatches, run `npx expo install --fix`, then repeat the checks and commit the updated lockfile.
+## Validation
 
-## Starter structure
+```bash
+npm run typecheck
+npm test
+```
 
-- `App.tsx` contains the navigator and placeholder screens.
-- `src/types/product.ts` contains the starter product type.
-- `__tests__/starter.test.ts` contains the Jest smoke test.
-- `app.json` contains the Expo app configuration.
+Jest and React Native Testing Library cover product loading, retry, favorite persistence and shared state. Tests mock the API and AsyncStorage and do not require network access.
 
-## Customization
+## Libraries
 
-- The `ProductDetail` route is registered but has no navigation entry point.
-- Replace the placeholder screens and wire navigation as needed.
-- Mock network calls in tests instead of relying on the live Fake Store API.
-- You may reorganize the project as needed.
-- Do not commit secrets or credentials.
+- Expo, React Native and TypeScript for the mobile app
+- React Navigation native stack and bottom tabs for navigation
+- React Native Paper for UI components and theming
+- Zustand for shared state
+- Axios for HTTP requests
+- AsyncStorage for local favorites
+- Jest and React Native Testing Library for tests
+- Reactotron for development debugging
+
+## Architecture
+
+- `src/screens` contains Products, Product Detail and Favorites.
+- `src/components` contains reusable cards, buttons, the screen wrapper and favorite synchronization.
+- `src/services` contains the Axios client, product endpoint and response validation.
+- `src/state` contains separate product and favorite stores.
+- `src/types` defines the Product type and `src/theme` holds the Paper theme.
+- Zustand separates product data from shared favorites state.
+- API requests are deduplicated and guarded by request IDs.
+- Favorites are restored from AsyncStorage and saved in order.
+- Zustand was chosen for simple shared state and selective subscriptions.
+- Failed requests support retry and preserve previously loaded products.
+
+
+## Performance
+
+FlatList uses product IDs as stable keys. ProductCard is memoized with memo.
+
+
+## Assumptions and limitations
+
+- Prices are displayed in USD as provided by Fake Store API.
+- Saving full product records allows saved details to remain available offline. They can be outdated until a successful refresh.
+- A failed save leaves the current in-memory selection visible until Retry succeeds. Closing the app before a successful save can lose that change.
+- The full catalog has no persistent offline cache. Search, category filtering and request cancellation are not implemented.
+- Reactotron is enabled in development. For Android, use `adb reverse tcp:9090 tcp:9090` when connecting to Reactotron Desktop through localhost.
