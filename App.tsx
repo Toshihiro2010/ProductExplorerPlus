@@ -7,6 +7,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { PaperProvider, Text } from 'react-native-paper';
 import { StyleSheet, View } from 'react-native';
 import { theme } from './src/theme/theme';
+import ProductsScreen from './src/screens/ProductsScreen';
 
 export type RootStackParams = {
   Home: undefined;
@@ -22,7 +23,6 @@ const Placeholder = ({ title }: { title: string }) => (
   </View>
 );
 
-const ProductsScreen = () => <Placeholder title="Products" />;
 const FavoritesScreen = () => <Placeholder title="Favorites" />;
 const ProductDetailScreen = () => <Placeholder title="Product Detail" />;
 
@@ -87,4 +87,4 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: theme.colors.background,
   },
-  });
+});
