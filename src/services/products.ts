@@ -20,8 +20,19 @@ export const isProduct = (value: unknown): value is Product => {
 
 export const getProducts = async (): Promise<Product[]> => {
   const { data } = await api.get<unknown>('/products');
-  if (!Array.isArray(data) || !data.every(isProduct)) {
+  if (!Array.isArray(data)) {
     throw new Error('Invalid product response');
   }
-  return data;
+
+  const products = data.map((item: unknown) => {
+    if (!item || typeof item !== 'object') {
+      return item;
+    }
+    const record = item as Record<string, unknown>;
+    return { ...record, image: record.image ?? '' };
+  });
+  if (!products.every(isProduct)) {
+    throw new Error('Invalid product response');
+  }
+  return products;
 };
